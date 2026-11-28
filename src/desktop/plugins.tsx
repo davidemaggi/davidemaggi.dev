@@ -4,6 +4,7 @@ import { BlogApp } from '../apps/BlogApp'
 import { AppStoreApp } from '../apps/AppStoreApp'
 import { CalendarApp } from '../apps/CalendarApp'
 import { CertManagerApp } from '../apps/CertManagerApp'
+import { CvApp } from '../apps/CvApp'
 import { SettingsApp } from '../apps/SettingsApp'
 import { TerminalApp } from '../apps/TerminalApp'
 import type { AppId, DesktopPlugin } from './types'
@@ -73,6 +74,23 @@ export const DESKTOP_PLUGINS: Record<AppId, DesktopPlugin> = {
       height: 640,
     },
     Component: BlogApp,
+  },
+  cv: {
+    id: 'cv',
+    titleKey: 'app.cv.title',
+    icon: {
+      kind: 'image',
+      src: '/icons/apps/cv.svg',
+      alt: 'CV icon',
+      bare: true,
+    },
+    defaultBounds: {
+      x: 240,
+      y: 48,
+      width: 820,
+      height: 700,
+    },
+    Component: CvApp,
   },
   terminal: {
     id: 'terminal',

@@ -378,6 +378,15 @@ const it = {
   'wallpaper.stardestroyer': 'Flotta Imperiale',
   'crawl.continue': 'Torna a DaveOS',
 
+  'app.cv.title': 'CV',
+  'cv.openExternal': 'Apri in una nuova scheda',
+  'cv.loading': 'Recupero il curriculum…',
+  'cv.404.title': 'CV non trovato',
+  'cv.404.text': 'Troppo impegnato a rilasciare cose per scrivere le cose che ho rilasciato. Il CV è ancora in tipografia: ripassa presto.',
+  'cv.404.log': 'errore: curriculum non trovato (è ancora in stampa)',
+  'cv.404.experience': 'Guarda le Esperienze',
+  'cv.404.retry': 'Riprova',
+
   'app.blog.title': 'MonkeyProof',
   'blog.tagline': 'Architettura software, backend engineering e caos tecnicamente accurato.',
   'blog.intro.caption': '∞ scimmie · ∞ macchine da scrivere · {{count}} articoli finora',
