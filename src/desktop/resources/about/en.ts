@@ -2,7 +2,7 @@ import type { AboutContent } from './types'
 
 const enAboutContent: AboutContent = {
   greeting: "Hi! I'm Davide",
-  headline: 'Manager · System Architect · Full-time nerd',
+  headline: 'Engineering Manager · Software Architect · Full-time nerd',
   bio: [
     'I spent 20+ years writing code. Then someone handed me a calendar, a team and a badge that says "Manager". I\'m still trying to figure out who lost the bet.',
     'These days my job is making sure the people writing the code have what they need: clear goals, fewer pointless meetings, and someone to blame when the Friday deploy goes sideways. Less Darth Vader force-choking officers over the Death Star budget, more an admiral who actually listens to the engineers before that exhaust port becomes a problem.',

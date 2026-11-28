@@ -254,7 +254,7 @@ const it = {
 
   'hero.status': 'Online · Rapallo, Italia',
   'hero.greeting': 'Ciao, sono',
-  'hero.roles': 'Manager|System Architect|Solution Architect|Ingegnere Full-stack|Creatore di bug in pensione',
+  'hero.roles': 'Engineering Manager|Software Architect|Solution Architect|Ingegnere Full-stack|Creatore di bug in pensione',
   'hero.tagline': 'Guido team che rilasciano software non solo funzionante, ma elegante e manutenibile, e ogni tanto disegno ancora l\'architettura. Non sono un Jedi, ma la Forza è potente in me.',
   'hero.stat.years': 'anni di codice',
   'hero.stat.roles': 'ruoli',

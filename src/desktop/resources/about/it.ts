@@ -2,7 +2,7 @@ import type { AboutContent } from './types'
 
 const itAboutContent: AboutContent = {
   greeting: 'Ciao! Sono Davide',
-  headline: 'Manager · System Architect · Nerd a tempo pieno',
+  headline: 'Engineering Manager · Software Architect · Nerd a tempo pieno',
   bio: [
     'Ho passato più di 20 anni a scrivere codice. Poi qualcuno mi ha consegnato un calendario, un team e un badge con scritto "Manager". Sto ancora cercando di capire chi ha perso la scommessa.',
     'Oggi il mio lavoro è fare in modo che chi scrive il codice abbia tutto quello che gli serve: obiettivi chiari, meno riunioni inutili e qualcuno a cui dare la colpa quando il deploy del venerdì va storto. Meno Darth Vader che strozza gli ufficiali per il budget della Morte Nera, più un ammiraglio che ascolta gli ingegneri prima che quel condotto di scarico diventi un problema.',

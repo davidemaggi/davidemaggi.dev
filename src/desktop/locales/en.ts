@@ -254,7 +254,7 @@ const en = {
 
   'hero.status': 'Online · Rapallo, Italy',
   'hero.greeting': "Hi there, I'm",
-  'hero.roles': 'Manager|System Architect|Solution Architect|Full-stack Engineer|Retired Bug Maker',
+  'hero.roles': 'Engineering Manager|Software Architect|Solution Architect|Full-stack Engineer|Retired Bug Maker',
   'hero.tagline': "I lead teams that ship software that's not just functional, but elegant and maintainable, and I still sneak in some architecture now and then. Not a Jedi, but the Force is strong with this one.",
   'hero.stat.years': 'years writing code',
   'hero.stat.roles': 'roles',
