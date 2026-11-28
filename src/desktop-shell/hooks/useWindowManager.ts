@@ -45,6 +45,7 @@ const createEmptyPerAppMap = <T>(initial: T): Record<AppId, T> => ({
   calendar: initial,
   certManager: initial,
   blog: initial,
+  cv: initial,
   arkanoid: initial,
 })
 

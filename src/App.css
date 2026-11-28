@@ -3968,3 +3968,74 @@ button.app-chip--active:hover {
   animation: spin 0.9s linear infinite;
 }
 
+
+/* --------------------------------------------------------------------------
+   CV app — reuses the MonkeyProof reader, plus a 404 page while the site is offline
+   -------------------------------------------------------------------------- */
+
+.cv-404 {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 2rem;
+  overflow: auto;
+  text-align: center;
+  background:
+    radial-gradient(60% 50% at 50% 35%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 70%),
+    var(--app-surface-1);
+}
+
+.cv-404__code {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 800 clamp(4.5rem, 14cqi, 7.5rem) / 1 var(--mono);
+  letter-spacing: -0.04em;
+  color: var(--window-text);
+}
+
+.cv-404__icon {
+  width: 0.92em;
+  height: 0.92em;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 0.3));
+  transform-origin: 50% 90%;
+  animation: cv-404-wobble 3.2s ease-in-out infinite;
+}
+
+@keyframes cv-404-wobble {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg) translateY(-4px); }
+}
+
+.cv-404__title {
+  margin: 0.25rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--window-text);
+}
+
+.cv-404__text {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--app-muted);
+}
+
+.cv-404__log {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface-2);
+  font: 400 11.5px / 1.6 var(--mono);
+  color: var(--app-muted);
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-404__icon { animation: none; transform: rotate(-8deg); }
+}

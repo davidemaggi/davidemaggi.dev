@@ -378,6 +378,15 @@ const en = {
   'wallpaper.stardestroyer': 'Imperial Fleet',
   'crawl.continue': 'Back to DaveOS',
 
+  'app.cv.title': 'CV',
+  'cv.openExternal': 'Open in a new tab',
+  'cv.loading': 'Fetching the résumé…',
+  'cv.404.title': 'CV not found',
+  'cv.404.text': 'Too busy shipping things to write down the things I shipped. The CV is still being typeset: come back soon.',
+  'cv.404.log': 'error: résumé not found (it is still in the printer)',
+  'cv.404.experience': 'See Experience instead',
+  'cv.404.retry': 'Try again',
+
   'app.blog.title': 'MonkeyProof',
   'blog.tagline': 'Software architecture, backend engineering and technically accurate chaos.',
   'blog.intro.caption': '∞ monkeys · ∞ typewriters · {{count}} articles so far',

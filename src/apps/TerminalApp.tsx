@@ -204,7 +204,8 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
               '',
               'AVAILABLE COMMANDS',
               "    Type ' i | im | whoami | about | info ' to show an about me page.",
-              "    Type ' e | cv | exp | experience | job | work | calendar ' to see my work experiences.",
+              "    Type ' e | exp | experience | job | work | calendar ' to see my work experiences.",
+              "    Type ' cv | resume | curriculum ' to open my CV.",
               "    Type ' c | s | skill | skills | cert | certs | certifications | certmanager ' to discover my Skills & Interests.",
               "    Type ' dev | credits ' to discover how this website has been made.",
               "    Type ' tr | translate <it | en> | lang ' to translate the website in the desired language.",
@@ -229,7 +230,8 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
               '',
               'AVAILABLE COMMANDS',
               "    Digita ' i | im | whoami | about | info ' per mostrare una pagina about me.",
-              "    Digita ' e | cv | exp | experience | job | work | calendar ' per vedere le esperienze lavorative.",
+              "    Digita ' e | exp | experience | job | work | calendar ' per vedere le esperienze lavorative.",
+              "    Digita ' cv | resume | curriculum ' per aprire il mio CV.",
               "    Digita ' c | s | skill | skills | cert | certs | certifications | certmanager ' per scoprire Skills & Interests.",
               "    Digita ' dev | credits ' per scoprire come e stato realizzato questo sito.",
               "    Digita ' tr | translate <it | en> | lang ' per cambiare lingua.",
@@ -270,6 +272,11 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
       sudo: () => [t('terminal.egg.sudo')],
       hodor: () => [t('terminal.egg.hodor')],
       belin: () => [t('terminal.egg.belin')],
+      resume: () => {
+        if (!desktopApi) return [t('terminal.desktopApi.missing')]
+        desktopApi.openApp('cv')
+        return [t('terminal.command.success.open', { target: 'cv' })]
+      },
       projects: () => [
         <div key="terminal-projects" className="terminal-block">
           {OPEN_SOURCE_PROJECTS.map((project) => (
@@ -651,8 +658,9 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
       job: 'calendar',
       work: 'calendar',
       calendario: 'calendar',
-      cv: 'calendar',
-      curriculum: 'calendar',
+      cv: 'resume',
+      curriculum: 'resume',
+      resume: 'resume',
       c: 'certmanager',
       s: 'certmanager',
       cert: 'certmanager',
