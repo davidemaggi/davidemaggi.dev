@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.4.0...v1.5.0) (2026-11-28)
+
+
+### Features
+
+* add CV app with 404 fallback and mcpsh, Tolarix to the App Store ([#25](https://github.com/davidemaggi/davidemaggi.dev/issues/25)) ([3caff88](https://github.com/davidemaggi/davidemaggi.dev/commit/3caff88d2d9fd7d2516052733118a10f5eebb5e1))
+
 # [1.4.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.3.0...v1.4.0) (2026-11-22)
 
 
