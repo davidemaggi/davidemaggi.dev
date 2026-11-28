@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.5.0...v1.6.0) (2026-11-28)
+
+
+### Features
+
+* update current role to Engineering Manager & Software Architect ([#27](https://github.com/davidemaggi/davidemaggi.dev/issues/27)) ([98b1ad7](https://github.com/davidemaggi/davidemaggi.dev/commit/98b1ad7fdcdef36973a83b7ab6db9364abc2c407))
+
 # [1.5.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.4.0...v1.5.0) (2026-11-28)
 
 
