@@ -3,10 +3,10 @@ import type { WorkExperienceEvent } from './types'
 const itCalendarEvents: WorkExperienceEvent[] = [
   {
     id: 'accenture_22',
-    role: 'Manager, System Architect',
+    role: 'Engineering Manager & Software Architect',
     companyName: 'Accenture Industry X',
     description:
-      'Sono Manager presso Accenture Industry X, dove guido il team che sviluppa una soluzione per la gestione della qualità. Mi occupo soprattutto di persone e delivery: definire gli obiettivi, pianificare il lavoro, far crescere il team e mantenere gli stakeholder allineati su priorità e risultati. Avendo progettato l\'architettura del sistema, continuo a indirizzarne le scelte tecniche, assicurandomi che la soluzione soddisfi i requisiti sia aziendali che tecnici.',
+      'Sono Engineering Manager presso Accenture Industry X, dove guido il team che sviluppa una soluzione per la gestione della qualità. Mi occupo soprattutto di persone e delivery: definire gli obiettivi, pianificare il lavoro, far crescere il team e mantenere gli stakeholder allineati su priorità e risultati. Avendo progettato l\'architettura del sistema, continuo a indirizzarne le scelte tecniche, assicurandomi che la soluzione soddisfi i requisiti sia aziendali che tecnici.',
     barColor: '#A100FF',
     icon: {
       src: '/icons/accenture.svg',
