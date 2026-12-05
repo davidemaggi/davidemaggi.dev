@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.7.0...v1.8.0) (2026-12-05)
+
+
+### Features
+
+* add Privacy app explaining what DaveOS collects ([#29](https://github.com/davidemaggi/davidemaggi.dev/issues/29)) ([7905c91](https://github.com/davidemaggi/davidemaggi.dev/commit/7905c9101b50e5be82e176df91dd7e7696d95a52))
+
 # [1.7.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.6.0...v1.7.0) (2026-12-05)
 
 
