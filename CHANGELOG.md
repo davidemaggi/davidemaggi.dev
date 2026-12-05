@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.6.0...v1.7.0) (2026-12-05)
+
+
+### Features
+
+* add self-hosted Umami visit statistics ([#28](https://github.com/davidemaggi/davidemaggi.dev/issues/28)) ([1c2a9be](https://github.com/davidemaggi/davidemaggi.dev/commit/1c2a9be62092e6c02878ba205b77f800e9936545))
+
 # [1.6.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.5.0...v1.6.0) (2026-11-28)
 
 
