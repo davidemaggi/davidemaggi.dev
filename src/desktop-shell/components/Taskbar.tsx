@@ -74,9 +74,13 @@ export const Taskbar = memo(function Taskbar({
     () => Object.fromEntries(windows.map((windowItem) => [windowItem.id, windowItem])),
     [windows],
   )
+  // System apps (Privacy) aren't pinned: like a running app on macOS, they sit in the dock while open.
   const dockPlugins = useMemo(
-    () => Object.values(DESKTOP_PLUGINS).filter((plugin) => !plugin.hidden),
-    [],
+    () =>
+      Object.values(DESKTOP_PLUGINS).filter(
+        (plugin) => !plugin.hidden && (!plugin.system || Boolean(windowsById[plugin.id]?.isOpen)),
+      ),
+    [windowsById],
   )
   const connectedNetwork = wifiNetworks.find((network) => network.id === connectedNetworkId) ?? wifiNetworks[0]
 
@@ -340,7 +344,17 @@ export const Taskbar = memo(function Taskbar({
               </div>
             ) : null}
 
-            <div className="mt-4 flex justify-end">
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                className="system-about-link text-xs"
+                onClick={() => {
+                  setIsSystemAboutOpen(false)
+                  onLaunchFromAppleMenu('privacy')
+                }}
+              >
+                {t('about.system.action.privacy')}
+              </button>
               <button className="system-about-close rounded-lg px-3 py-1.5" onClick={() => setIsSystemAboutOpen(false)}>
                 {t('about.system.action.ok')}
               </button>
@@ -374,6 +388,7 @@ export const Taskbar = memo(function Taskbar({
                 <button className="menu-bar__apple-item" onClick={() => handleAppleLaunch('settings', 'software-update')}>{t('menu.daveos.softwareUpdate')}</button>
                 <button className="menu-bar__apple-item" onClick={() => handleAppleLaunch('settings')}>{t('menu.daveos.systemSettings')}</button>
                 <button className="menu-bar__apple-item" onClick={() => handleAppleLaunch('terminal')}>{t('menu.daveos.terminal')}</button>
+                <button className="menu-bar__apple-item" onClick={() => handleAppleLaunch('privacy')}>{t('menu.daveos.privacy')}</button>
                 <div className="menu-bar__apple-separator" aria-hidden="true" />
                 <button className="menu-bar__apple-item" onClick={() => {
                   setIsAppleMenuOpen(false)
@@ -502,7 +517,9 @@ export const Taskbar = memo(function Taskbar({
 
               return (
                 <div key={plugin.id} className="contents">
-                  {plugin.id === 'help' ? <span className="mac-dock__separator" aria-hidden="true" /> : null}
+                  {plugin.id === 'help' || (plugin.system && !dockPlugins[index - 1]?.system) ? (
+                    <span className="mac-dock__separator" aria-hidden="true" />
+                  ) : null}
                   <button
                     ref={(element) => {
                       dockAppButtonRefs.current[index] = element

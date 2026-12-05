@@ -82,6 +82,12 @@ export function MobileShell({
 
   const activeApp = foregroundApps[0] ?? null
 
+  // System apps (Privacy) can run full screen but aren't pinned to the home screen or dock.
+  const homePlugins = useMemo(
+    () => discoverablePlugins.filter((plugin) => !plugin.system),
+    [discoverablePlugins],
+  )
+
   const resolveMobileIcon = (id: AppId): AppIcon => resolveAppIcon(id, preferences)
 
   const resetSwipe = () => {
@@ -203,7 +209,7 @@ export function MobileShell({
         </div>
         <MobileProfileCard locale={i18nApi.locale} now={now} t={t} onOpenApp={onOpenApp} />
         <div className="grid grid-cols-4 gap-4">
-          {discoverablePlugins.map((plugin) => (
+          {homePlugins.map((plugin) => (
             <button
               key={plugin.id}
               className="mobile-home-app flex flex-col items-center gap-1.5 rounded-2xl p-1.5 text-(--desktop-icon-color)"
@@ -219,13 +225,16 @@ export function MobileShell({
             </button>
           ))}
         </div>
+        <button type="button" className="mobile-home-privacy" onClick={() => onOpenApp('privacy')}>
+          {t('mobile.home.privacy')}
+        </button>
       </section>
 
       <footer
         className="mobile-safe-dock mobile-home-dock absolute flex items-center gap-2 rounded-3xl px-3 py-2"
         aria-label={t('mobile.dock.label')}
       >
-        {discoverablePlugins.slice(0, 5).map((plugin) => (
+        {homePlugins.slice(0, 5).map((plugin) => (
           <button
             key={plugin.id}
             className={`grid h-12 w-12 place-items-center rounded-[23.4%] ${isBareIcon(resolveMobileIcon(plugin.id)) ? '' : 'mobile-home-dock__app'} ${windows[plugin.id].isOpen ? 'mobile-home-dock__app--active' : ''}`}

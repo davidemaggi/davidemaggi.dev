@@ -125,6 +125,11 @@ function App() {
     () => Object.values(DESKTOP_PLUGINS).filter((plugin) => !plugin.hidden),
     [],
   )
+  // System apps (Privacy) open from Spotlight, the terminal and menus, but get no desktop icon.
+  const desktopIconPlugins = useMemo(
+    () => discoverablePlugins.filter((plugin) => !plugin.system),
+    [discoverablePlugins],
+  )
 
   const i18nApi = useMemo<DesktopI18nApi>(
     () => ({
@@ -488,7 +493,7 @@ function App() {
         className={`relative z-[6] flex max-h-[calc(100svh-6rem)] flex-col flex-wrap gap-0.5 p-3 pt-10 ${desktopIconClasses.column}`}
         aria-label={t('desktop.icons.label')}
       >
-        {discoverablePlugins.map((plugin, index) => {
+        {desktopIconPlugins.map((plugin, index) => {
           const isOpen = windows[plugin.id].isOpen
           const appIcon = resolveAppIcon(plugin.id, preferences)
           return (

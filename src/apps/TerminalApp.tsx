@@ -213,6 +213,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
               "    Type ' neofetch ' to print DaveOS system info.",
               "    Type ' projects | repos | oss ' to list my open source projects.",
               "    Type ' blog | posts ' to list the latest MonkeyProof articles.",
+              "    Type ' privacy | gdpr | cookies ' to see what this site collects (spoiler: not much).",
               "    Type ' clear | cls ' to clear the console.",
               "    Type ' show | menu ' to show/hide navigation.",
               "    Type ' v | version ' display version number.",
@@ -239,6 +240,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
               "    Digita ' neofetch ' per le info di sistema di DaveOS.",
               "    Digita ' projects | progetti | oss ' per i miei progetti open source.",
               "    Digita ' blog | articoli ' per gli ultimi articoli di MonkeyProof.",
+              "    Digita ' privacy | gdpr | cookies ' per vedere cosa raccoglie questo sito (spoiler: poco).",
               "    Digita ' clear | cls ' per pulire la console.",
               "    Digita ' show | menu ' per mostrare/nascondere la navigazione.",
               "    Digita ' v | version ' per mostrare la versione.",
@@ -276,6 +278,11 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
         if (!desktopApi) return [t('terminal.desktopApi.missing')]
         desktopApi.openApp('cv')
         return [t('terminal.command.success.open', { target: 'cv' })]
+      },
+      privacy: () => {
+        if (!desktopApi) return [t('terminal.desktopApi.missing')]
+        desktopApi.openApp('privacy')
+        return [t('terminal.command.success.open', { target: 'privacy' })]
       },
       projects: () => [
         <div key="terminal-projects" className="terminal-block">
@@ -661,6 +668,9 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
       cv: 'resume',
       curriculum: 'resume',
       resume: 'resume',
+      privacy: 'privacy',
+      gdpr: 'privacy',
+      cookies: 'privacy',
       c: 'certmanager',
       s: 'certmanager',
       cert: 'certmanager',
