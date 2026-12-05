@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-export type AppId = 'terminal' | 'about' | 'help' | 'settings' | 'calendar' | 'certManager' | 'blog' | 'cv' | 'arkanoid'
+export type AppId = 'terminal' | 'about' | 'help' | 'settings' | 'calendar' | 'certManager' | 'blog' | 'cv' | 'arkanoid' | 'privacy'
 export type Locale = 'it' | 'en'
 export type ThemeMode = 'dark' | 'light'
 export type WallpaperPreset =
@@ -117,6 +117,13 @@ export type DesktopPlugin = {
   titleKey: string
   icon: AppIcon
   hidden?: boolean
+  /**
+   * Utility app: reachable from Spotlight, the Terminal, menus and in-app links, but not pinned to
+   * the desktop, the dock (it only shows there while open) or the phone home screen.
+   */
+  system?: boolean
+  /** Extra Spotlight search terms (translation key, space-separated words). */
+  searchKeywordsKey?: string
   defaultBounds: {
     x: number
     y: number

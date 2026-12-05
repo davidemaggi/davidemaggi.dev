@@ -47,6 +47,7 @@ const createEmptyPerAppMap = <T>(initial: T): Record<AppId, T> => ({
   blog: initial,
   cv: initial,
   arkanoid: initial,
+  privacy: initial,
 })
 
 export function useWindowManager({

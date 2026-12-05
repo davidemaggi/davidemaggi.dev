@@ -1181,6 +1181,21 @@
   font-weight: 500;
 }
 
+.system-about-link {
+  padding: 0.25rem 0;
+  color: inherit;
+  opacity: 0.7;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+  transition: opacity 150ms ease;
+}
+
+.system-about-link:hover,
+.system-about-link:focus-visible {
+  opacity: 1;
+}
+
 /* --------------------------------------------------------------------------
    Dock
    -------------------------------------------------------------------------- */
@@ -2123,6 +2138,236 @@
 .profile-copy-btn:hover {
   color: var(--window-text);
   border-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Privacy — a reading page: calm solid column, hairline rows, no cards
+   -------------------------------------------------------------------------- */
+
+.privacy-hero {
+  border-bottom: 1px solid var(--app-border);
+  background:
+    radial-gradient(70% 160% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 62%),
+    radial-gradient(55% 140% at 100% 0%, color-mix(in srgb, var(--accent-2) 11%, transparent) 0%, transparent 60%),
+    var(--app-surface-2);
+}
+
+.privacy-lede {
+  max-width: 62ch;
+  font: 500 clamp(1rem, 0.94rem + 0.4cqi, 1.125rem) / 1.55 var(--heading);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.privacy-toc {
+  position: sticky;
+  top: 1.25rem;
+  align-self: start;
+}
+
+.privacy-toc__title {
+  margin: 0 0 0.6rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-muted);
+}
+
+.privacy-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--app-border);
+}
+
+.privacy-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3rem 0 0.3rem 0.85rem;
+  border-left: 2px solid transparent;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--app-muted);
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.privacy-toc a:hover,
+.privacy-toc a:focus-visible {
+  color: var(--window-text);
+  border-left-color: var(--accent);
+}
+
+.privacy-prose {
+  --privacy-link: var(--skills-accent-text);
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.privacy-section {
+  scroll-margin-top: 1rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.privacy-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.privacy-section h2 {
+  margin: 0 0 0.75rem;
+  font: 600 1.2rem/1.3 var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.privacy-section h3 {
+  margin: 0;
+  font: 600 0.95rem/1.35 var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.privacy-section p {
+  margin: 0 0 0.85rem;
+  text-wrap: pretty;
+}
+
+.privacy-section > :last-child {
+  margin-bottom: 0;
+}
+
+.privacy-prose a {
+  color: var(--privacy-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--privacy-link) 40%, transparent);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.privacy-prose a:hover,
+.privacy-prose a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.privacy-prose code {
+  padding: 0.08em 0.38em;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  font: 0.84em/1.4 var(--mono);
+  background: var(--app-surface-2);
+  overflow-wrap: anywhere;
+}
+
+.privacy-prose .privacy-basis {
+  padding-left: 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--app-muted);
+}
+
+.privacy-storage {
+  margin: 1.1rem 0 1.2rem;
+}
+
+.privacy-rows {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.privacy-row {
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--app-border);
+}
+
+.privacy-row:last-child {
+  border-bottom: 0;
+}
+
+.privacy-storage .privacy-row {
+  display: grid;
+  gap: 0.2rem 1rem;
+}
+
+.privacy-storage dt,
+.privacy-storage dd {
+  margin: 0;
+}
+
+.privacy-storage dd {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--app-muted);
+}
+
+@container (min-width: 40rem) {
+  .privacy-storage .privacy-row {
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.privacy-third {
+  margin: 0.6rem 0 1.2rem;
+}
+
+.privacy-third .privacy-row {
+  padding-block: 1rem;
+}
+
+.privacy-third .privacy-row p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-when {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.desktop-shell--theme-dark .privacy-when {
+  color: color-mix(in srgb, var(--accent) 55%, #ffffff);
+}
+
+.privacy-prose .privacy-hosts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0.55rem;
+}
+
+.privacy-checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.privacy-checklist li {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.45rem 0;
+}
+
+.mobile-home-privacy {
+  display: block;
+  margin: 1.25rem auto 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--desktop-icon-color);
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+
+.mobile-home-privacy:hover,
+.mobile-home-privacy:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* --------------------------------------------------------------------------

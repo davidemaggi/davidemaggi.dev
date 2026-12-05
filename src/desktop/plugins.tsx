@@ -5,6 +5,7 @@ import { AppStoreApp } from '../apps/AppStoreApp'
 import { CalendarApp } from '../apps/CalendarApp'
 import { CertManagerApp } from '../apps/CertManagerApp'
 import { CvApp } from '../apps/CvApp'
+import { PrivacyApp } from '../apps/PrivacyApp'
 import { SettingsApp } from '../apps/SettingsApp'
 import { TerminalApp } from '../apps/TerminalApp'
 import type { AppId, DesktopPlugin } from './types'
@@ -159,5 +160,24 @@ export const DESKTOP_PLUGINS: Record<AppId, DesktopPlugin> = {
       height: 720,
     },
     Component: ArkanoidApp,
+  },
+  privacy: {
+    id: 'privacy',
+    titleKey: 'app.privacy.title',
+    icon: {
+      kind: 'image',
+      src: '/icons/apps/privacy.svg',
+      alt: 'Privacy icon',
+      bare: true,
+    },
+    system: true,
+    searchKeywordsKey: 'app.privacy.keywords',
+    defaultBounds: {
+      x: 210,
+      y: 52,
+      width: 880,
+      height: 660,
+    },
+    Component: PrivacyApp,
   },
 }

@@ -51,7 +51,7 @@ export function CommandPalette({ locale, t, preferences, onClose, onLaunch }: Co
         key: `app-${plugin.id}`,
         group: 'apps',
         title: t(plugin.titleKey),
-        keywords: `${plugin.id} ${t(plugin.titleKey)}`,
+        keywords: `${plugin.id} ${t(plugin.titleKey)} ${plugin.searchKeywordsKey ? t(plugin.searchKeywordsKey) : ''}`,
         icon: renderAppIcon(resolveAppIcon(plugin.id, preferences), 'h-5 w-5 object-contain'),
         appId: plugin.id,
       }))

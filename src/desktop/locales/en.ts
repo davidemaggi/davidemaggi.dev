@@ -405,6 +405,100 @@ const en = {
   'blog.offline': 'Offline copy',
   'blog.count': '{{count}} articles',
   'blog.updated': 'Last article: {{date}}',
+
+  'app.privacy.title': 'Privacy',
+  'app.privacy.keywords': 'privacy cookies gdpr data personal analytics stats tracking umami',
+  'menu.daveos.privacy': 'Privacy',
+  'about.system.action.privacy': 'Privacy',
+  'mobile.home.privacy': 'Privacy · no cookies',
+
+  'privacy.lede':
+    "Short version: no cookies, no ads, no tracking pixels. Just an anonymous visit counter I host myself. DaveOS counts heads, not faces.",
+  'privacy.updated': 'Last updated',
+  'privacy.glance.label': 'At a glance',
+  'privacy.glance.cookies': 'No cookies',
+  'privacy.glance.ads': 'No ads, no trackers',
+  'privacy.glance.selfHosted': 'Stats on my own server',
+  'privacy.glance.dnt': 'Do Not Track respected',
+  'privacy.toc': 'On this page',
+
+  'privacy.section.controller': 'Who is responsible',
+  'privacy.section.analytics': 'Visit statistics',
+  'privacy.section.logs': 'Server logs',
+  'privacy.section.device': 'Stored on your device',
+  'privacy.section.thirdParties': 'Things from other servers',
+  'privacy.section.notHappening': "What doesn't happen",
+  'privacy.section.rights': 'Your rights',
+  'privacy.section.changes': 'Changes',
+
+  'privacy.controller.p1':
+    'DaveOS (davidemaggi.dev) is a personal, non-commercial site run by Davide Maggi, who is the data controller for the little personal data described here. Questions or requests go to [monkeyproofdev@gmail.com](mailto:monkeyproofdev@gmail.com).',
+
+  'privacy.analytics.p1':
+    'To see which apps people actually open, the site loads [Umami](https://umami.is/), an open-source analytics tool I host myself on `stats.davidemaggi.dev` (the same instance also counts visits to monkeyproof.dev). Requests reach it through a Cloudflare Tunnel. The script is only added to the production build and only runs on davidemaggi.dev: local copies and previews are never counted.',
+  'privacy.analytics.p2':
+    'For each visit it records the page, the referring site, your browser, operating system, device type, screen size, language, and approximate location (country, region, city), looked up from your IP address. The IP address itself is never stored. Query strings and URL fragments are not recorded.',
+  'privacy.analytics.p3':
+    'On top of page views there is one custom event, `open-app`: when you open an app it notes which one (say, `terminal`) and whether you are on the desktop or the phone layout. Nothing personal, just a tally of which windows get opened.',
+  'privacy.analytics.p4':
+    "It sets no cookies and stores nothing on your device. Visits are grouped into sessions with a hash that changes every day, so you can't be recognised across days or across sites. If your browser sends Do Not Track, nothing is recorded at all. The data stays on my server, I only ever look at it as aggregate numbers, and it isn't shared with anyone.",
+  'privacy.analytics.basis':
+    'Legal basis: legitimate interest (Art. 6(1)(f) GDPR). Knowing, in aggregate, which apps get opened tells me what is worth improving.',
+
+  'privacy.logs.p1':
+    "Like almost every web server, the nginx server behind DaveOS writes a technical log line for each request: IP address, date and time, the page or file requested, the response status, the referring page, and your browser's user agent. These logs exist to keep the site running and secure (spotting errors, abuse and attacks). They are not used to profile anyone, not combined with other data, and not shared unless the law requires it. They are kept only as long as needed for that, then deleted.",
+  'privacy.logs.basis':
+    "Legal basis: legitimate interest (Art. 6(1)(f) GDPR). A website can't be run safely without them.",
+
+  'privacy.device.p1':
+    "DaveOS remembers how you left it, using your browser's own storage. None of this is ever sent to a server, and you can wipe it at any time by clearing this site's data in your browser.",
+  'privacy.device.local.title': 'localStorage: stays until you clear it',
+  'privacy.device.local.windows': 'Which windows are open, plus their position and size, so the desktop looks the same next time.',
+  'privacy.device.local.locale': 'Your language (English or Italian).',
+  'privacy.device.local.preferences': 'Theme, wallpaper, desktop icon size and clock format.',
+  'privacy.device.local.unlocks': 'Easter eggs you have unlocked. Restarting or shutting down DaveOS forgets them.',
+  'privacy.device.session.title': 'sessionStorage: gone when you close the tab',
+  'privacy.device.session.booted': 'Whether the boot animation has already played in this tab.',
+  'privacy.device.session.blogIntro': 'Whether you have already seen the intro of the MonkeyProof app.',
+  'privacy.device.session.blogFeed': "A copy of the latest blog posts, so the list isn't downloaded every time.",
+  'privacy.device.session.github': 'Stars, forks and latest release of each App Store project, kept for an hour.',
+  'privacy.device.handoff':
+    'Links from MonkeyProof back to DaveOS can carry your theme and wallpaper in the address (`?theme=&wallpaper=`) so the two sites match. That is all they carry, and the stats ignore query strings anyway.',
+
+  'privacy.third.p1':
+    'A few things on DaveOS come from outside davidemaggi.dev. Whenever your browser connects to another server, that server sees your IP address and browser details, as any server would. Here is the complete list.',
+  'privacy.third.when.always': 'Every visit',
+  'privacy.third.when.appStore': 'When you open App Store',
+  'privacy.third.when.apps': 'When you open MonkeyProof or CV',
+  'privacy.third.fonts.title': 'Google Fonts',
+  'privacy.third.fonts.body':
+    "The typefaces (Space Grotesk, Inter and JetBrains Mono) are loaded from Google Fonts, so Google receives your IP address and browser details when they are fetched. [Google's privacy policy](https://policies.google.com/privacy) applies to that.",
+  'privacy.third.github.title': 'GitHub API',
+  'privacy.third.github.body':
+    "Stars, forks and the latest release of my open-source projects are fetched live from GitHub's public API, straight from your browser, so GitHub sees your IP address. Nothing about you is sent along with the request.",
+  'privacy.third.sites.title': 'My other sites',
+  'privacy.third.sites.body':
+    'The MonkeyProof app shows posts from monkeyproof.dev, and the CV app checks that cv.davidemaggi.dev is online and then shows it, both inside the window. They are my sites too, but separate ones: once loaded, their own rules apply. MonkeyProof explains its rules on [its privacy page](https://monkeyproof.dev/privacy/).',
+  'privacy.third.feed':
+    "The list of latest blog posts doesn't count: DaveOS fetches it from its own domain (`/feeds/monkeyproof.xml`), which relays MonkeyProof's RSS feed, so your browser never talks to monkeyproof.dev for it.",
+  'privacy.third.links':
+    'Social and project links (GitHub, LinkedIn, X, Telegram and so on) are plain links. Nothing is loaded from those services until you click one, and once you are there, their privacy policies apply.',
+  'privacy.third.email':
+    "If you write to me by email, I'll use your address and message only to reply, and I won't pass them on to anyone.",
+
+  'privacy.not.cookies': 'No cookies, so no cookie banner. You are welcome.',
+  'privacy.not.trackers': 'No ad networks, no third-party analytics, no tracking or fingerprinting scripts.',
+  'privacy.not.input':
+    'No accounts, comments, newsletter or forms. Terminal commands and Spotlight searches run in your browser and are not sent anywhere.',
+  'privacy.not.sharing': 'No selling, no sharing, no "trusted partners". There is nobody to share with.',
+
+  'privacy.rights.p1':
+    'Under the GDPR you can ask to access, correct or delete your personal data, object to its processing, or ask to restrict it. Write to [monkeyproofdev@gmail.com](mailto:monkeyproofdev@gmail.com). Fair warning: the stats hold no IP addresses and no identifiers, so I may not be able to find "your" visits in them. That is rather the point.',
+  'privacy.rights.p2':
+    'You can also complain to your data protection authority. In Italy, that is the [Garante per la protezione dei dati personali](https://www.garanteprivacy.it/).',
+
+  'privacy.changes.p1':
+    'If anything here changes (say, a new app that talks to a new service), this page is updated first and the date at the top moves.',
 } as const
 
 export default en
