@@ -23,6 +23,7 @@ import { WindowLayer } from './desktop-shell/components/WindowLayer'
 import { useKonamiUnlock } from './desktop-shell/hooks/useKonamiUnlock'
 import { useNow } from './desktop-shell/hooks/useNow'
 import { useWindowManager } from './desktop-shell/hooks/useWindowManager'
+import { trackEvent } from './desktop/utils/analytics'
 import {
   AVAILABLE_CLOCK_DATE_FORMATS,
   AVAILABLE_CLOCK_HOUR_FORMATS,
@@ -382,6 +383,23 @@ function App() {
   )
 
   const desktopIconClasses = DESKTOP_ICON_SIZE_CLASSES[preferences.desktopIconSize]
+
+  // Count each app launch once (closed → open), on desktop and phone. Windows restored from the
+  // previous visit are the baseline, not launches; focusing or restoring an open app isn't either.
+  const openAppsKey = Object.values(windows)
+    .filter((windowItem) => windowItem.isOpen)
+    .map((windowItem) => windowItem.id)
+    .join('|')
+  const trackedOpenAppsRef = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    const open = new Set(openAppsKey ? openAppsKey.split('|') : [])
+    const previous = trackedOpenAppsRef.current
+    trackedOpenAppsRef.current = open
+    if (!previous) return
+    for (const id of open) {
+      if (!previous.has(id)) trackEvent('open-app', { app: id, shell: isPhone ? 'mobile' : 'desktop' })
+    }
+  }, [openAppsKey, isPhone])
 
   const handleTaskbarAppClick = useCallback(
     (id: AppId, isOpen: boolean, isMinimized: boolean) => {
