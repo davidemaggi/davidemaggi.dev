@@ -133,11 +133,17 @@ export function SettingsApp({ i18nApi, preferencesApi, launchIntent }: DesktopAp
                       onClick={() => preferencesApi.setWallpaper(wallpaper)}
                     >
                       <span
-                        className={`wallpaper-swatch wallpaper-swatch--${wallpaper} desktop-shell--wallpaper-${wallpaper}`}
+                        className={
+                          wallpaper === 'seasonal'
+                            ? `wallpaper-swatch wallpaper-swatch--seasonal desktop-shell--wallpaper-${preferencesApi.seasonalWallpaper}`
+                            : `wallpaper-swatch wallpaper-swatch--${wallpaper} desktop-shell--wallpaper-${wallpaper}`
+                        }
                         aria-hidden="true"
                       />
                       <span className="flex items-center justify-between gap-2 text-sm">
-                        {t(`wallpaper.${wallpaper}`)}
+                        {wallpaper === 'seasonal'
+                          ? `${t('wallpaper.seasonal')} · ${t(`season.${preferencesApi.seasonalWallpaper}`)}`
+                          : t(`wallpaper.${wallpaper}`)}
                         {preferences.wallpaper === wallpaper ? <Icon name="check" className="h-4 w-4 text-(--accent)" /> : null}
                       </span>
                     </button>

@@ -128,7 +128,7 @@ const en = {
   'settings.theme.label': 'Theme',
   'settings.theme.help': 'Choose the general interface style.',
   'settings.wallpaper.label': 'Wallpaper',
-  'settings.wallpaper.help': 'Choose the desktop background.',
+  'settings.wallpaper.help': 'Choose the desktop background. Seasonal follows the calendar, like on MonkeyProof.',
   'settings.desktopIconSize.label': 'Desktop icon size',
   'settings.desktopIconSize.help': 'Choose how large desktop icons should be.',
   'settings.desktopIconSize.small': 'Small',
@@ -376,6 +376,13 @@ const en = {
 
   'achievement.stardestroyer': 'The Empire welcomes you aboard. The Imperial Fleet wallpaper is now in Settings.',
   'wallpaper.stardestroyer': 'Imperial Fleet',
+  'wallpaper.seasonal': 'Seasonal',
+  'season.spring': 'Spring',
+  'season.summer': 'Summer',
+  'season.autumn': 'Autumn',
+  'season.xmas': 'Christmas',
+  'season.winter': 'Winter',
+  'desktop.clock.pickDate': 'Preview the seasonal theme on another day',
   'crawl.continue': 'Back to DaveOS',
 
   'app.cv.title': 'CV',

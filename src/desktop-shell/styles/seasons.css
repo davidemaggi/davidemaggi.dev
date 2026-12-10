@@ -1,0 +1,263 @@
+/*
+ * Seasonal wallpapers: palettes, decorations and birthday confetti.
+ * Ported from MonkeyProof src/styles/seasons.css: keep the two in sync.
+ * The shell gets desktop-shell--wallpaper-<season> and desktop-shell--season-<season>
+ * from useSeasonalAppearance; Wallpaper.tsx renders .wallpaper__season only then.
+ */
+
+/* ---------- Palettes ---------- */
+.desktop-shell--wallpaper-spring {
+  --wp-base: #050810;
+  --wp-1: #ff7eb6;
+  --wp-2: #239ef0;
+  --wp-3: #85a304;
+  --wp-4: #fbcfe8;
+  --wp-stars: 0.5;
+  --wp-blend: screen;
+}
+
+.desktop-shell--wallpaper-summer {
+  --wp-base: #020a14;
+  --wp-1: #119ff2;
+  --wp-2: #f5a606;
+  --wp-3: #e3350e;
+  --wp-4: #075895;
+  --wp-stars: 0.6;
+  --wp-blend: screen;
+}
+
+.desktop-shell--wallpaper-autumn {
+  --wp-base: #0a0503;
+  --wp-1: #fc9904;
+  --wp-2: #cd3a09;
+  --wp-3: #612213;
+  --wp-4: #0c6eb6;
+  --wp-stars: 0.45;
+  --wp-blend: screen;
+}
+
+.desktop-shell--wallpaper-xmas {
+  --wp-base: #010612;
+  --wp-1: #dc0e07;
+  --wp-2: #fb9008;
+  --wp-3: #0a345d;
+  --wp-4: #15803d;
+  --wp-stars: 0.9;
+  --wp-blend: screen;
+}
+
+.desktop-shell--wallpaper-winter {
+  --wp-base: #020a19;
+  --wp-1: #1678c0;
+  --wp-2: #96cdf3;
+  --wp-3: #0a345d;
+  --wp-4: #d2ccc3;
+  --wp-stars: 1;
+  --wp-blend: screen;
+}
+
+/* ---------- Decorations (CSS only, decorative) ----------
+   Each layer is a tiled background moved by exactly one tile, so it loops
+   without a seam. */
+.wallpaper__season {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wallpaper__season::before,
+.wallpaper__season::after {
+  content: "";
+  position: absolute;
+  inset: -400px 0 0;
+  background-size: 320px 400px;
+  animation: season-fall 26s linear infinite;
+  will-change: transform;
+}
+
+.wallpaper__season::after {
+  inset: -300px 0 0;
+  background-size: 240px 300px;
+  opacity: 0.6;
+  animation: season-fall-small 34s linear infinite;
+}
+
+/* Spring: petals */
+.desktop-shell--season-spring .wallpaper__season::before,
+.desktop-shell--season-spring .wallpaper__season::after {
+  background-image:
+    radial-gradient(ellipse 6px 3.5px at 40px 60px, #fbcfe8e6, transparent 70%),
+    radial-gradient(ellipse 5px 3px at 180px 140px, #f9a8d4d9, transparent 70%),
+    radial-gradient(ellipse 6px 3.5px at 260px 300px, #fce7f3e6, transparent 70%),
+    radial-gradient(ellipse 4px 2.5px at 110px 350px, #f472b6bf, transparent 70%);
+}
+
+/* Summer: fireflies rising and pulsing */
+.desktop-shell--season-summer .wallpaper__season::before,
+.desktop-shell--season-summer .wallpaper__season::after {
+  background-image:
+    radial-gradient(3px 3px at 60px 80px, #fde047, transparent 70%),
+    radial-gradient(2px 2px at 220px 190px, #fef08a, transparent 70%),
+    radial-gradient(3px 3px at 140px 330px, #facc15, transparent 70%);
+  filter: drop-shadow(0 0 4px #fde047);
+}
+
+.desktop-shell--season-summer .wallpaper__season::before {
+  inset: 0 0 -400px;
+  animation:
+    season-rise 40s linear infinite,
+    season-pulse 3.2s ease-in-out infinite alternate;
+}
+
+.desktop-shell--season-summer .wallpaper__season::after {
+  inset: 0 0 -300px;
+  animation:
+    season-rise-small 55s linear infinite,
+    season-pulse 2.4s ease-in-out infinite alternate;
+}
+
+/* Autumn: leaves */
+.desktop-shell--season-autumn .wallpaper__season::before,
+.desktop-shell--season-autumn .wallpaper__season::after {
+  background-image:
+    radial-gradient(ellipse 7px 4px at 50px 70px, #f59e0bd9, transparent 70%),
+    radial-gradient(ellipse 6px 3.5px at 200px 160px, #c2410cd9, transparent 70%),
+    radial-gradient(ellipse 7px 4px at 280px 320px, #b45309d9, transparent 70%),
+    radial-gradient(ellipse 5px 3px at 120px 360px, #a3e635b3, transparent 70%);
+}
+
+/* Winter and Christmas: snow */
+.desktop-shell--season-winter .wallpaper__season::before,
+.desktop-shell--season-winter .wallpaper__season::after,
+.desktop-shell--season-xmas .wallpaper__season::before {
+  background-image:
+    radial-gradient(2.5px 2.5px at 30px 50px, #ffffffe6, transparent 70%),
+    radial-gradient(2px 2px at 150px 120px, #ffffffcc, transparent 70%),
+    radial-gradient(3px 3px at 250px 260px, #ffffffd9, transparent 70%),
+    radial-gradient(1.5px 1.5px at 90px 330px, #e0f2feb3, transparent 70%),
+    radial-gradient(2px 2px at 300px 380px, #ffffffbf, transparent 70%);
+}
+
+/* Christmas: a string of twinkling lights just below the menu bar */
+.desktop-shell--season-xmas .wallpaper__season::after {
+  inset: 32px 0 auto;
+  height: 48px;
+  opacity: 1;
+  background-image:
+    radial-gradient(circle 5.5px at 20px 18px, #ef4444, transparent 75%),
+    radial-gradient(circle 5.5px at 60px 28px, #fbbf24, transparent 75%),
+    radial-gradient(circle 5.5px at 100px 20px, #22c55e, transparent 75%),
+    radial-gradient(circle 5.5px at 140px 30px, #60a5fa, transparent 75%);
+  background-size: 160px 48px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 6px #fbbf24aa);
+  animation: season-twinkle 1.8s steps(2, jump-none) infinite alternate;
+}
+
+/* Off for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper__season {
+    display: none !important;
+  }
+}
+
+@keyframes season-fall {
+  to {
+    transform: translate3d(0, 400px, 0);
+  }
+}
+
+@keyframes season-fall-small {
+  to {
+    transform: translate3d(0, 300px, 0);
+  }
+}
+
+@keyframes season-rise {
+  to {
+    transform: translate3d(0, -400px, 0);
+  }
+}
+
+@keyframes season-rise-small {
+  to {
+    transform: translate3d(0, -300px, 0);
+  }
+}
+
+@keyframes season-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes season-twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Birthday confetti (utils/confetti.ts) ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin));
+    opacity: 0.2;
+  }
+}
+
+/* ---------- Menu bar clock easter egg (Taskbar.tsx) ---------- */
+.menu-bar__date {
+  border-radius: 6px;
+  padding: 0 4px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-bar__date:hover,
+.menu-bar__date:focus-visible {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.menu-bar__date[data-preview='true'] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.menu-bar__date-input {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}

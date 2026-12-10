@@ -128,7 +128,7 @@ const it = {
   'settings.theme.label': 'Tema',
   'settings.theme.help': 'Scegli lo stile generale dell interfaccia.',
   'settings.wallpaper.label': 'Wallpaper',
-  'settings.wallpaper.help': 'Scegli lo sfondo del desktop.',
+  'settings.wallpaper.help': 'Scegli lo sfondo del desktop. Stagionale segue il calendario, come su MonkeyProof.',
   'settings.desktopIconSize.label': 'Dimensione icone desktop',
   'settings.desktopIconSize.help': 'Scegli quanto grandi devono essere le icone sul desktop.',
   'settings.desktopIconSize.small': 'Piccole',
@@ -376,6 +376,13 @@ const it = {
 
   'achievement.stardestroyer': "L'Impero ti dà il benvenuto a bordo. Lo sfondo Flotta Imperiale ora è in Impostazioni.",
   'wallpaper.stardestroyer': 'Flotta Imperiale',
+  'wallpaper.seasonal': 'Stagionale',
+  'season.spring': 'Primavera',
+  'season.summer': 'Estate',
+  'season.autumn': 'Autunno',
+  'season.xmas': 'Natale',
+  'season.winter': 'Inverno',
+  'desktop.clock.pickDate': 'Guarda il tema stagionale di un altro giorno',
   'crawl.continue': 'Torna a DaveOS',
 
   'app.cv.title': 'CV',

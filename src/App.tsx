@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import './App.css'
+import './desktop-shell/styles/seasons.css'
 import { APP_ICON_CHOICES } from './desktop/appIcons'
 import { AVAILABLE_LOCALES, createTranslator } from './desktop/i18n'
 import { DESKTOP_PLUGINS } from './desktop/plugins'
@@ -22,6 +23,7 @@ import { Wallpaper } from './desktop-shell/components/Wallpaper'
 import { WindowLayer } from './desktop-shell/components/WindowLayer'
 import { useKonamiUnlock } from './desktop-shell/hooks/useKonamiUnlock'
 import { useNow } from './desktop-shell/hooks/useNow'
+import { useSeasonalAppearance } from './desktop-shell/hooks/useSeasonalAppearance'
 import { useWindowManager } from './desktop-shell/hooks/useWindowManager'
 import { trackEvent } from './desktop/utils/analytics'
 import {
@@ -37,7 +39,10 @@ import {
   loadPersistedDesktopState,
   loadPersistedLocale,
   loadPersistedPreferences,
+  today,
 } from './desktop-shell/utils/persistence'
+import { installOutgoingHandoff } from './desktop-shell/utils/handoff'
+import { periodKey } from './desktop-shell/utils/seasons'
 import { resetBootFlag, shouldShowBoot } from './desktop-shell/utils/boot'
 import { EASTER_EGG_EVENT, isStarDestroyerUnlocked, resetEasterEgg, unlockStarDestroyer } from './desktop-shell/utils/easterEgg'
 import { isBareIcon, renderAppIcon, resolveAppIcon } from './desktop-shell/utils/icons'
@@ -100,6 +105,7 @@ function App() {
   const [preferences, setPreferences] = useState<DesktopPreferences>(loadPersistedPreferences)
   // Every clock on screen shows minutes, so the shell only needs to re-render once a minute.
   const now = useNow(60_000)
+  const { appearance, seasonalWallpaper, viewDate, canPickDate, setViewDate } = useSeasonalAppearance(preferences, now)
   const [launchIntent, setLaunchIntent] = useState<DesktopLaunchIntent | null>(null)
   const [isSpotlightOpen, setIsSpotlightOpen] = useState(false)
   const [isBooting, setIsBooting] = useState(shouldShowBoot)
@@ -157,6 +163,13 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem(PREFERENCES_STATE_KEY, JSON.stringify(preferences))
   }, [preferences])
+
+  // Links to MonkeyProof carry the current look (?theme=&wallpaper=), see utils/handoff.ts.
+  const preferencesRef = useRef(preferences)
+  useEffect(() => {
+    preferencesRef.current = preferences
+  }, [preferences])
+  useEffect(() => installOutgoingHandoff(() => preferencesRef.current), [])
 
   useEffect(() => {
     if (powerMode !== 'sleepTransition') return
@@ -267,7 +280,7 @@ function App() {
     setIsCrawlOpen(false)
     unlockStarDestroyer()
     setIsStarDestroyerAvailable(true)
-    setPreferences((prev) => ({ ...prev, wallpaper: 'stardestroyer' }))
+    setPreferences((prev) => ({ ...prev, wallpaper: 'stardestroyer', period: periodKey(today()) }))
     setShowAchievement(true)
   }, [])
 
@@ -345,6 +358,7 @@ function App() {
     () => ({
       preferences,
       themes: AVAILABLE_THEMES,
+      seasonalWallpaper,
       wallpapers: isStarDestroyerAvailable
         ? AVAILABLE_WALLPAPERS
         : AVAILABLE_WALLPAPERS.filter((wallpaper) => wallpaper !== 'stardestroyer'),
@@ -353,7 +367,7 @@ function App() {
       clockDateFormats: AVAILABLE_CLOCK_DATE_FORMATS,
       appIconChoices: APP_ICON_CHOICES,
       setTheme: (theme) => setPreferences((prev) => ({ ...prev, theme })),
-      setWallpaper: (wallpaper) => setPreferences((prev) => ({ ...prev, wallpaper })),
+      setWallpaper: (wallpaper) => setPreferences((prev) => ({ ...prev, wallpaper, period: periodKey(today()) })),
       setDesktopIconSize: (desktopIconSize) => setPreferences((prev) => ({ ...prev, desktopIconSize })),
       setClockHourFormat: (clockHourFormat) => setPreferences((prev) => ({ ...prev, clockHourFormat })),
       setClockDateFormat: (clockDateFormat) => setPreferences((prev) => ({ ...prev, clockDateFormat })),
@@ -367,7 +381,7 @@ function App() {
         }))
       },
     }),
-    [isStarDestroyerAvailable, preferences],
+    [isStarDestroyerAvailable, preferences, seasonalWallpaper],
   )
 
   const visibleWindows = Object.values(windows).filter(
@@ -450,12 +464,20 @@ function App() {
     [powerMode, preferences],
   )
 
-  const shellClassName = `desktop-shell desktop-shell--theme-${preferences.theme} desktop-shell--wallpaper-${preferences.wallpaper}`
+  const shellClassName = [
+    'desktop-shell',
+    `desktop-shell--theme-${preferences.theme}`,
+    `desktop-shell--wallpaper-${appearance.wallpaper}`,
+    appearance.season ? `desktop-shell--season-${appearance.season}` : '',
+    appearance.birthday ? 'desktop-shell--birthday' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   if (isPhone) {
     return (
       <div className={shellClassName} style={{ minHeight: '100dvh', height: '100dvh' }}>
-        <Wallpaper preset={preferences.wallpaper} interactive={false} />
+        <Wallpaper preset={appearance.wallpaper} season={appearance.season} interactive={false} />
         <MobileShell
           now={now}
           t={t}
@@ -477,7 +499,7 @@ function App() {
 
   return (
     <div className={shellClassName}>
-      <Wallpaper preset={preferences.wallpaper} />
+      <Wallpaper preset={appearance.wallpaper} season={appearance.season} />
 
       <DesktopHero
         locale={locale}
@@ -555,6 +577,9 @@ function App() {
         onPowerAction={startPowerAction}
         isSpotlightOpen={isSpotlightOpen}
         onSpotlightOpenChange={setIsSpotlightOpen}
+        viewDate={viewDate}
+        canPickDate={canPickDate}
+        onViewDateChange={setViewDate}
       />
 
       {isBooting ? <BootScreen onDone={finishBoot} skipHint={t('boot.skip')} /> : null}
