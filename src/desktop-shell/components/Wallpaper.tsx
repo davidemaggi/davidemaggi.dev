@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react'
-import type { WallpaperPreset } from '../../desktop/types'
+import type { SeasonId, WallpaperPreset } from '../../desktop/types'
 import { resolveAssetPath } from '../../desktop/utils/assetPath'
 import { WallpaperCanvas } from './WallpaperCanvas'
 
 type WallpaperProps = {
   preset: WallpaperPreset
+  /** Seasonal decorations (petals, fireflies, leaves, snow, lights), see styles/seasons.css. */
+  season?: SeasonId | null
   interactive?: boolean
 }
 
-export function Wallpaper({ preset, interactive = true }: WallpaperProps) {
+export function Wallpaper({ preset, season = null, interactive = true }: WallpaperProps) {
   const glowRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -54,6 +56,7 @@ export function Wallpaper({ preset, interactive = true }: WallpaperProps) {
       <div className="wallpaper__stars wallpaper__stars--far" />
       <div className="wallpaper__stars" />
       <div className="wallpaper__grid" />
+      {season ? <div className="wallpaper__season" /> : null}
       {interactive ? <div ref={glowRef} className="wallpaper__glow" /> : null}
       {preset === 'darkside' ? <div className="wallpaper__saber" /> : null}
       {preset === 'stardestroyer' ? (

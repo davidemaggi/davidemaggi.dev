@@ -10,7 +10,7 @@ Bring MonkeyProof's seasonal themes to DaveOS with the same calendar and the sam
 - Dev preview with `?date=YYYY-MM-DD` and `?season=<id>`; clock easter egg to preview another day.
 - Two-way appearance handoff with MonkeyProof (`?theme=&wallpaper=`).
 
-Out of scope: mobile shell (no wallpaper), favicons, OG images, updating the season in a tab left open across a season change.
+Out of scope: favicons, OG images, updating the season in a tab left open across a season change.
 
 ## Calendar and resolver
 

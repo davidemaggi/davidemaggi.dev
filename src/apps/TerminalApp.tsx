@@ -5,13 +5,17 @@ import type { AboutContent } from '../desktop/resources/about/types'
 import { getCalendarEvents, getCalendarTagById } from '../desktop/resources/calendar'
 import { getCertificateFolders } from '../desktop/resources/certManager'
 import type { WorkExperienceEvent } from '../desktop/resources/calendar/types'
-import type { DesktopAppProps, Locale } from '../desktop/types'
+import type { DesktopAppProps, DesktopPreferencesApi, Locale } from '../desktop/types'
 import { getTerminalContent } from '../desktop/resources/terminal'
 import { OPEN_SOURCE_PROJECTS } from '../desktop/resources/projects'
 import { FALLBACK_POSTS } from '../desktop/resources/blog'
 import { useProfileSummary } from '../desktop-shell/hooks/useProfileSummary'
 import { triggerEasterEgg } from '../desktop-shell/utils/easterEgg'
 import { formatDesktopDateTime } from '../desktop/utils/dateTimeFormat'
+
+/** "seasonal (xmas)" while following the calendar, like the MonkeyProof hero terminal. */
+const describeWallpaper = (api: DesktopPreferencesApi) =>
+  api.preferences.wallpaper === 'seasonal' ? `seasonal (${api.seasonalWallpaper})` : api.preferences.wallpaper
 import { resolveAssetPath } from '../desktop/utils/assetPath'
 
 type TerminalLine = {
@@ -135,6 +139,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
   const { currentRole, firstYear, skills } = useProfileSummary(contentLocaleForSummary(i18nApi?.locale), summaryNow, t)
   const promptUser = t('terminal.prompt.user')
 
+  const wallpaperLabel = preferencesApi ? describeWallpaper(preferencesApi) : 'seasonal'
   const renderNeofetch = useCallback(() => {
     const rows: Array<[string, string]> = [
       ['OS', `DaveOS ${typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0'}`],
@@ -145,7 +150,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
       ['Role', currentRole ? `${currentRole.role} @ ${currentRole.companyName}` : '-'],
       ['Stack', skills.slice(0, 6).map((skill) => skill.label).join(', ')],
       ['Locale', i18nApi?.locale ?? 'it'],
-      ['Theme', `${preferencesApi?.preferences.theme ?? 'dark'} · ${preferencesApi?.preferences.wallpaper ?? 'aurora'}`],
+      ['Theme', `${preferencesApi?.preferences.theme ?? 'dark'} · ${wallpaperLabel}`],
     ]
 
     return (
@@ -167,7 +172,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
         </div>
       </div>
     )
-  }, [currentRole, firstYear, i18nApi?.locale, preferencesApi?.preferences, promptUser, skills, t])
+  }, [currentRole, firstYear, i18nApi?.locale, preferencesApi?.preferences, promptUser, skills, t, wallpaperLabel])
 
   const [lines, setLines] = useState<TerminalLine[]>(() => buildInitialLines(t, renderNeofetch()))
   const [input, setInput] = useState('')
@@ -551,7 +556,7 @@ export function TerminalApp({ desktopApi, i18nApi, preferencesApi, launchIntent 
         if (!next) {
           return [
             t('terminal.wallpaper.current', {
-              wallpaper: preferencesApi.preferences.wallpaper,
+              wallpaper: describeWallpaper(preferencesApi),
             }),
             t('terminal.command.usage.wallpaper'),
           ]

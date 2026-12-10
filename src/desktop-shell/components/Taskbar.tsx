@@ -3,6 +3,7 @@ import { DESKTOP_PLUGINS } from '../../desktop/plugins'
 import type { AppId, DesktopPreferences, Locale } from '../../desktop/types'
 import { formatDesktopDateTime } from '../../desktop/utils/dateTimeFormat'
 import { resolveAssetPath } from '../../desktop/utils/assetPath'
+import { isoDate } from '../utils/seasons'
 import { isBareIcon, renderAppIcon, resolveAppIcon } from '../utils/icons'
 import { CommandPalette } from './CommandPalette'
 import { DaveOsLogo } from './DaveOsLogo'
@@ -25,6 +26,11 @@ type TaskbarProps = {
   onPowerAction: (action: 'sleep' | 'restart' | 'shutdown') => void
   isSpotlightOpen: boolean
   onSpotlightOpenChange: (isOpen: boolean) => void
+  /** Day picked from the clock (seasonal preview), or null for today. */
+  viewDate: Date | null
+  /** The clock opens the date picker only while the wallpaper follows the seasons. */
+  canPickDate: boolean
+  onViewDateChange: (value: string | null) => void
 }
 
 type AboutTab = 'overview' | 'displays' | 'storage'
@@ -47,8 +53,12 @@ export const Taskbar = memo(function Taskbar({
   onPowerAction,
   isSpotlightOpen,
   onSpotlightOpenChange,
+  viewDate,
+  canPickDate,
+  onViewDateChange,
 }: TaskbarProps) {
   const dockAreaRef = useRef<HTMLDivElement | null>(null)
+  const datePickerRef = useRef<HTMLInputElement | null>(null)
   const appleMenuRef = useRef<HTMLDivElement | null>(null)
   const aboutPanelRef = useRef<HTMLDivElement | null>(null)
   const wifiMenuRef = useRef<HTMLDivElement | null>(null)
@@ -202,8 +212,12 @@ export const Taskbar = memo(function Taskbar({
     return () => window.clearTimeout(timeoutId)
   }, [wifiError])
 
+  // While previewing another day, the clock keeps the real time on the picked date.
+  const clockNow = viewDate
+    ? new Date(viewDate.getFullYear(), viewDate.getMonth(), viewDate.getDate(), now.getHours(), now.getMinutes())
+    : now
   const { formattedTime, formattedDate } = formatDesktopDateTime({
-    now,
+    now: clockNow,
     locale,
     clockHourFormat: preferences.clockHourFormat,
     clockDateFormat: preferences.clockDateFormat,
@@ -492,7 +506,40 @@ export const Taskbar = memo(function Taskbar({
             ) : null}
           </div>
 
-          <span className="hidden sm:inline">{formattedDate}</span>
+          {canPickDate ? (
+            <span className="relative hidden sm:inline-flex">
+              {/* Easter egg: preview the seasonal theme on another day. */}
+              <button
+                type="button"
+                className="menu-bar__date"
+                title={t('desktop.clock.pickDate')}
+                aria-label={`${formattedDate}. ${t('desktop.clock.pickDate')}`}
+                data-preview={viewDate ? 'true' : undefined}
+                onClick={() => {
+                  const input = datePickerRef.current
+                  if (!input) return
+                  input.value = isoDate(clockNow)
+                  try {
+                    input.showPicker()
+                  } catch {
+                    input.focus()
+                  }
+                }}
+              >
+                {formattedDate}
+              </button>
+              <input
+                ref={datePickerRef}
+                type="date"
+                className="menu-bar__date-input"
+                tabIndex={-1}
+                aria-hidden="true"
+                onChange={(event) => onViewDateChange(event.target.value || null)}
+              />
+            </span>
+          ) : (
+            <span className="hidden sm:inline">{formattedDate}</span>
+          )}
           <span className="pr-1">{formattedTime}</span>
         </div>
       </header>

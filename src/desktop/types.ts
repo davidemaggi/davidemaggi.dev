@@ -3,7 +3,8 @@ import type { ComponentType } from 'react'
 export type AppId = 'terminal' | 'about' | 'help' | 'settings' | 'calendar' | 'certManager' | 'blog' | 'cv' | 'arkanoid' | 'privacy'
 export type Locale = 'it' | 'en'
 export type ThemeMode = 'dark' | 'light'
-export type WallpaperPreset =
+/** Wallpapers the visitor can pick by hand. */
+export type BaseWallpaper =
   | 'aurora'
   | 'graphite'
   | 'cobalt'
@@ -15,6 +16,12 @@ export type WallpaperPreset =
   | 'matrix'
   | 'darkside'
   | 'stardestroyer'
+/** Seasonal wallpapers: never picked by hand, the "seasonal" preference resolves to one. */
+export type SeasonId = 'spring' | 'summer' | 'autumn' | 'xmas' | 'winter'
+/** Every wallpaper the shell can render. */
+export type WallpaperPreset = BaseWallpaper | SeasonId
+/** What the visitor chose: a wallpaper, or "seasonal" to follow the calendar. */
+export type WallpaperPreference = BaseWallpaper | 'seasonal'
 export type DesktopIconSize = 'small' | 'normal' | 'large' | 'xl'
 export type ClockHourFormat = 'locale' | '12h' | '24h'
 export type ClockDateFormat = 'locale' | 'dd/mm/yyyy' | 'mm/dd/yyyy' | 'yyyy-mm-dd'
@@ -60,7 +67,9 @@ export type DesktopI18nApi = {
 
 export type DesktopPreferences = {
   theme: ThemeMode
-  wallpaper: WallpaperPreset
+  wallpaper: WallpaperPreference
+  /** Seasonal period the preference was saved in (e.g. "xmas-2026"); a new period resets it to seasonal. */
+  period?: string
   appIcons: Partial<Record<AppId, string>>
   desktopIconSize: DesktopIconSize
   clockHourFormat: ClockHourFormat
@@ -76,13 +85,15 @@ export type AppIconChoiceInfo = {
 export type DesktopPreferencesApi = {
   preferences: DesktopPreferences
   themes: readonly ThemeMode[]
-  wallpapers: readonly WallpaperPreset[]
+  wallpapers: readonly WallpaperPreference[]
+  /** The season the "seasonal" preference shows right now. */
+  seasonalWallpaper: SeasonId
   desktopIconSizes: readonly DesktopIconSize[]
   clockHourFormats: readonly ClockHourFormat[]
   clockDateFormats: readonly ClockDateFormat[]
   appIconChoices: readonly AppIconChoiceInfo[]
   setTheme: (theme: ThemeMode) => void
-  setWallpaper: (wallpaper: WallpaperPreset) => void
+  setWallpaper: (wallpaper: WallpaperPreference) => void
   setDesktopIconSize: (size: DesktopIconSize) => void
   setClockHourFormat: (format: ClockHourFormat) => void
   setClockDateFormat: (format: ClockDateFormat) => void
