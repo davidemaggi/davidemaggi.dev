@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.8.0...v1.9.0) (2026-12-10)
+
+
+### Features
+
+* **desktop:** seasonal wallpapers, MonkeyProof handoff and clock preview ([#30](https://github.com/davidemaggi/davidemaggi.dev/issues/30)) ([09e63ad](https://github.com/davidemaggi/davidemaggi.dev/commit/09e63ad8d28238349e8ae1998cf9b379a58488b9))
+
 # [1.8.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.7.0...v1.8.0) (2026-12-05)
 
 
