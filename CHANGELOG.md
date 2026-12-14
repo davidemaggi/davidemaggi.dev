@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.9.0...v1.10.0) (2026-12-14)
+
+
+### Features
+
+* **certs:** add Claude Certified Architect - Foundations with Credly verification link ([#31](https://github.com/davidemaggi/davidemaggi.dev/issues/31)) ([94e29f8](https://github.com/davidemaggi/davidemaggi.dev/commit/94e29f89822dcbb490f5de8f21dba54ff3894572))
+
 # [1.9.0](https://github.com/davidemaggi/davidemaggi.dev/compare/v1.8.0...v1.9.0) (2026-12-10)
 
 
