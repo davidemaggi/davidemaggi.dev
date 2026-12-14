@@ -69,6 +69,8 @@ const it = {
   'certManager.field.validTo': 'Scadenza',
   'certManager.field.serialNumber': 'Numero seriale',
   'certManager.field.thumbprint': 'Thumbprint',
+  'certManager.field.verify': 'Verifica',
+  'certManager.verifyLink': 'Vedi credenziale',
   'certManager.action.import': 'Importa',
   'certManager.action.export': 'Esporta',
   'certManager.action.delete': 'Elimina',

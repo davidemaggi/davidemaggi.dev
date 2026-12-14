@@ -9,6 +9,8 @@ export type CertificateItem = {
   validFrom: string
   validTo?: string
   serialNumber?: string
+  /** Public verification page (e.g. Credly), for certs that have a URL instead of an ID. */
+  verifyUrl?: string
   thumbprint?: string
   description?: string
 }
