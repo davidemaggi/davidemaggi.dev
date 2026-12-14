@@ -95,6 +95,15 @@ const itCertFolders: CertificateFolder[] = [
     label: 'Intelligenza Artificiale',
     certificates: [
       {
+        id: 'anthropic_cca_f',
+        commonName: 'Claude Certified Architect - Foundations',
+        issuedBy: 'Anthropic',
+        issuedByLogo: { src: '/icons/anthropic.svg', alt: 'Anthropic' },
+        validFrom: '2026-12-14',
+        verifyUrl: 'https://www.credly.com/badges/9c570129-4bce-4c44-b76d-4322788aa063/public_url',
+        description: '',
+      },
+      {
         id: 'nano_agentic',
         commonName: 'Agentic AI Nanodegree',
         issuedBy: 'Udacity',

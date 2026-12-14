@@ -225,6 +225,22 @@ export function CertManagerApp({ i18nApi, launchIntent }: DesktopAppProps) {
                   </dd>
                 </div>
               ) : null}
+              {selectedCert.verifyUrl ? (
+                <div>
+                  <dt>{t('certManager.field.verify')}</dt>
+                  <dd>
+                    <a
+                      href={selectedCert.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 underline underline-offset-2"
+                    >
+                      {t('certManager.verifyLink')}
+                      <Icon name="externalLink" className="h-3.5 w-3.5 opacity-70" />
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
             </dl>
 
             {selectedCert.description?.trim() ? (

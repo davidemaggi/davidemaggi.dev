@@ -69,6 +69,8 @@ const en = {
   'certManager.field.validTo': 'Valid to',
   'certManager.field.serialNumber': 'Serial number',
   'certManager.field.thumbprint': 'Thumbprint',
+  'certManager.field.verify': 'Verification',
+  'certManager.verifyLink': 'View credential',
   'certManager.action.import': 'Import',
   'certManager.action.export': 'Export',
   'certManager.action.delete': 'Delete',
